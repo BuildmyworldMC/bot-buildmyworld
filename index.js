@@ -15,8 +15,30 @@ client.on('error', (error) => {
 	logger.error('Discord client error:', error);
 });
 
-client.on('shardError', (error) => {
-	logger.error('A websocket connection encountered an error:', error);
+client.on('shardError', (error, shardId) => {
+	logger.error('A websocket connection encountered an error:', { shardId, error });
+});
+
+client.on('shardDisconnect', (closeEvent, shardId) => {
+	logger.warn('Discord gateway shard disconnected', {
+		shardId,
+		closeCode: closeEvent.code
+	});
+});
+
+client.on('shardReconnecting', (shardId) => {
+	logger.warn('Discord gateway shard is reconnecting', { shardId });
+});
+
+client.on('shardResume', (shardId, replayedEvents) => {
+	logger.info('Discord gateway shard resumed', { shardId, replayedEvents });
+});
+
+client.on('shardReady', (shardId, unavailableGuilds) => {
+	logger.info('Discord gateway shard is ready', {
+		shardId,
+		unavailableGuildCount: unavailableGuilds?.size ?? 0,
+	});
 });
 
 async function startBot() {
