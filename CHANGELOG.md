@@ -1,5 +1,10 @@
 # Changelog
 
+v2.9.1
+------
+- Updated: Migrate Yarn to NPM for use audit fix module
+
+
 v2.9.0
 ------
 - Updated: Update NodeJS minimal version required (^20 to ^26)
