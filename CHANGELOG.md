@@ -1,5 +1,10 @@
 # Changelog
 
+v2.9.2
+------
+- Updated: Update project version to 26.3 (java) and 26.50 (bedrock) in `/server` command
+
+
 v2.9.1
 ------
 - Updated: Migrate Yarn to NPM for use audit fix module
